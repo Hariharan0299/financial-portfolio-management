@@ -1,0 +1,62 @@
+<div class="dashboard">
+  <div class="header">
+    <h1>Portfolio Dashboard</h1>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards" *ngIf="portfolioSummary$ | async as summary">
+    <div class="card">
+      <h3><span class="icon icon-investment"></span>Total Investment</h3>
+      <p class="value">{{ summary.totalInvestment | currencyFormat }}</p>
+    </div>
+    
+    <div class="card">
+      <h3><span class="icon icon-value"></span>Current Value</h3>
+      <p class="value">{{ summary.currentValue | currencyFormat }}</p>
+    </div>
+    
+    <div class="card" [class]="getProfitLossClass(summary.profitLoss)">
+      <h3>
+        <span [class]="summary.profitLoss >= 0 ? 'icon icon-profit' : 'icon icon-loss'"></span>
+        Profit/Loss
+      </h3>
+      <p class="value">
+        {{ summary.profitLoss | currencyFormat }}
+        <span class="percentage">({{ summary.profitLossPercentage | percentage }})</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Asset Allocation -->
+  <div class="allocation-section" *ngIf="portfolioSummary$ | async as summary">
+    <h2>Asset Allocation</h2>
+    <div class="allocation-chart">
+      <div *ngFor="let allocation of summary.assetAllocation" 
+           class="allocation-item">
+        <div class="asset-type">{{ allocation.type }}</div>
+        <div class="allocation-bar">
+          <div class="bar-fill" [style.width.%]="allocation.percentage"></div>
+        </div>
+        <div class="allocation-value">
+          {{ allocation.percentage | percentage }} ({{ allocation.value | currencyFormat }})
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Performance Chart -->
+  <div class="performance-section">
+    <h2>Portfolio Performance</h2>
+    <div class="performance-chart">
+      <!-- Fixed: Handle null case with *ngIf -->
+      <app-performance-chart 
+        *ngIf="(performanceData$ | async) as performanceData"
+        [data]="performanceData">
+      </app-performance-chart>
+      <div *ngIf="!(performanceData$ | async)" class="loading">
+        <div class="spinner"></div>
+        Loading performance data...
+      </div>
+    </div>
+  </div>
+</div>

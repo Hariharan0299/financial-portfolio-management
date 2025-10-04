@@ -1,0 +1,147 @@
+<div class="investment-form">
+  <div class="form-header">
+    <h2>Add New Investment</h2>
+  </div>
+
+  <form [formGroup]="investmentForm" (ngSubmit)="onSubmit()" *ngIf="!showReview">
+    <div class="form-group">
+      <label for="assetType">Asset Type *</label>
+      <select 
+        id="assetType" 
+        formControlName="assetType"
+        [class.error]="assetType?.invalid && assetType?.touched">
+        <option value="">Select Asset Type</option>
+        <option *ngFor="let type of assetTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+      <div class="error-message" *ngIf="assetType?.invalid && assetType?.touched">
+        Asset type is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="assetName">Asset Name *</label>
+      <input 
+        type="text" 
+        id="assetName" 
+        formControlName="assetName"
+        [class.error]="assetName?.invalid && assetName?.touched"
+        placeholder="e.g., Apple Inc.">
+      <div class="error-message" *ngIf="assetName?.invalid && assetName?.touched">
+        <span *ngIf="assetName?.errors?.['required']">Asset name is required</span>
+        <span *ngIf="assetName?.errors?.['minlength']">
+          Asset name must be at least 2 characters long
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="symbol">Symbol <span *ngIf="assetType?.value === 'STOCK' || assetType?.value === 'CRYPTO'">*</span></label>
+      <input 
+        type="text" 
+        id="symbol" 
+        formControlName="symbol"
+        [class.error]="symbol?.invalid && symbol?.touched"
+        placeholder="e.g., AAPL">
+      <div class="error-message" *ngIf="symbol?.invalid && symbol?.touched">
+        Symbol is required for stocks and cryptocurrencies
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="quantity">Quantity *</label>
+        <input 
+          type="number" 
+          id="quantity" 
+          formControlName="quantity"
+          appNumberOnly
+          [class.error]="quantity?.invalid && quantity?.touched"
+          step="0.001"
+          min="0.001">
+        <div class="error-message" *ngIf="quantity?.invalid && quantity?.touched">
+          <span *ngIf="quantity?.errors?.['required']">Quantity is required</span>
+          <span *ngIf="quantity?.errors?.['min']">Quantity must be greater than 0</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="purchasePrice">Purchase Price *</label>
+        <input 
+          type="number" 
+          id="purchasePrice" 
+          formControlName="purchasePrice"
+          appNumberOnly
+          [class.error]="purchasePrice?.invalid && purchasePrice?.touched"
+          step="0.01"
+          min="0.01">
+        <div class="error-message" *ngIf="purchasePrice?.invalid && purchasePrice?.touched">
+          <span *ngIf="purchasePrice?.errors?.['required']">Purchase price is required</span>
+          <span *ngIf="purchasePrice?.errors?.['min']">Price must be greater than 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="purchaseDate">Purchase Date *</label>
+      <input 
+        type="date" 
+        id="purchaseDate" 
+        formControlName="purchaseDate"
+        [class.error]="purchaseDate?.invalid && purchaseDate?.touched">
+      <div class="error-message" *ngIf="purchaseDate?.invalid && purchaseDate?.touched">
+        <span *ngIf="purchaseDate?.errors?.['required']">Purchase date is required</span>
+        <span *ngIf="purchaseDate?.errors?.['futureDate']">Purchase date cannot be in the future</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" routerLink="/dashboard">Cancel</button>
+      <button type="submit" class="btn-primary" [disabled]="investmentForm.invalid">
+        Review Investment
+      </button>
+    </div>
+  </form>
+
+  <!-- Review Section -->
+  <div class="review-section" *ngIf="showReview">
+    <h3>Review Your Investment</h3>
+    
+    <div class="review-details">
+      <div class="review-item">
+        <strong>Asset Type:</strong> {{ investmentForm.value.assetType }}
+      </div>
+      <div class="review-item">
+        <strong>Asset Name:</strong> {{ investmentForm.value.assetName }}
+      </div>
+      <div class="review-item" *ngIf="investmentForm.value.symbol">
+        <strong>Symbol:</strong> {{ investmentForm.value.symbol }}
+      </div>
+      <div class="review-item">
+        <strong>Quantity:</strong> {{ investmentForm.value.quantity }}
+      </div>
+      <div class="review-item">
+        <strong>Purchase Price:</strong> {{ investmentForm.value.purchasePrice | currencyFormat }}
+      </div>
+      <div class="review-item">
+        <strong>Total Investment:</strong> 
+        {{ (investmentForm.value.quantity * investmentForm.value.purchasePrice) | currencyFormat }}
+      </div>
+      <div class="review-item">
+        <strong>Purchase Date:</strong> {{ investmentForm.value.purchaseDate | date }}
+      </div>
+    </div>
+
+    <div class="review-actions">
+      <button type="button" class="btn-secondary" (click)="onEdit()">Edit</button>
+      <button 
+        type="button" 
+        class="btn-primary" 
+        (click)="onConfirm()"
+        [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Adding...' : 'Confirm & Add Investment' }}
+      </button>
+    </div>
+  </div>
+</div>

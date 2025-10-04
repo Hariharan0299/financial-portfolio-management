@@ -1,0 +1,27 @@
+<div class="app-container">
+  <header class="app-header">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h1>{{ title }}</h1>
+      </div>
+      <div class="nav-links">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <!-- <span class="icon icon-dashboard"></span> -->
+          Dashboard
+        </a>
+        <a routerLink="/add-investment" routerLinkActive="active" class="nav-link">
+          <span class="icon icon-add"></span>
+          Add Investment
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2025 Financial Portfolio Management System</p>
+  </footer>
+</div>

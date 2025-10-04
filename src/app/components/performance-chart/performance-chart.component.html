@@ -1,0 +1,60 @@
+<div class="performance-chart-container">
+  <!-- Chart Stats -->
+  <div class="chart-stats" *ngIf="data && data.length > 0">
+    <div class="stat-card">
+      <div class="stat-label">Portfolio Return</div>
+      <div class="stat-value" [class.positive]="chartStats.portfolioReturn >= 0" 
+                             [class.negative]="chartStats.portfolioReturn < 0">
+        {{ chartStats.portfolioReturn | number:'1.2-2' }}%
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-label">Benchmark Return</div>
+      <div class="stat-value" [class.positive]="chartStats.benchmarkReturn >= 0" 
+                             [class.negative]="chartStats.benchmarkReturn < 0">
+        {{ chartStats.benchmarkReturn | number:'1.2-2' }}%
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-label">Outperformance</div>
+      <div class="stat-value" [class.positive]="chartStats.outperformance >= 0" 
+                             [class.negative]="chartStats.outperformance < 0">
+        {{ chartStats.outperformance | number:'1.2-2' }}%
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-label">Max Drawdown</div>
+      <div class="stat-value negative">
+        {{ chartStats.maxDrawdown | number:'1.2-2' }}%
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-label">Volatility</div>
+      <div class="stat-value">
+        {{ chartStats.volatility | number:'1.2-2' }}%
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-wrapper" *ngIf="data && data.length > 0; else noData">
+    <canvas baseChart
+            [data]="lineChartData"
+            [options]="lineChartOptions"
+            [type]="lineChartType"
+            >
+    </canvas>
+  </div>
+
+  <ng-template #noData>
+    <div class="no-data">
+      <div class="no-data-icon">📊</div>
+      <h3>No Performance Data Available</h3>
+      <p>Add some investments to see your portfolio performance over time.</p>
+    </div>
+  </ng-template>
+</div>
